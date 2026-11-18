@@ -88,20 +88,10 @@
   height: 4px;
 }
 
-.button:hover span:nth-child(1),
-.button:hover span:nth-child(3) {
-  transform: translateX(0);
-}
-
 .button span:nth-child(2),
 .button span:nth-child(4) {
   width: 4px;
   height: 40px;
-}
-
-.button:hover span:nth-child(1),
-.button:hover span:nth-child(3) {
-  transform: translateY(0);
 }
 
 .button span:nth-child(1) {
@@ -140,7 +130,7 @@
   transform-origin: bottom;
 }
 
-.button:hover span:nth-child(4 ) {
+.button:hover span:nth-child(4) {
   bottom: 50%;
 }
 
