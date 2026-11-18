@@ -174,28 +174,53 @@ main {
   position: relative;
   isolation: isolate;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 64px;
-  padding: 14px 10px;
+  gap: 6px;
+  min-height: 78px;
+  padding: 14px 12px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
   color: var(--color, var(--accent));
-  font-size: clamp(0.72rem, 3.2vw, 0.92rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: 0.07em;
   text-align: center;
   text-decoration: none;
-  text-transform: uppercase;
-  text-shadow: 0 0 16px rgba(0, 0, 0, 0.85);
   -webkit-backdrop-filter: blur(10px) saturate(130%);
   backdrop-filter: blur(10px) saturate(130%);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: transform 0.18s ease, border-color 0.25s ease, box-shadow 0.3s ease, color 0.25s ease;
+}
+
+.label {
+  font-size: clamp(0.82rem, 3.5vw, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.meta {
+  font-family: ui-monospace, 'SFMono-Regular', 'Segoe UI Mono', monospace;
+  font-size: clamp(0.56rem, 2.6vw, 0.64rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa6c4;
+  transition: color 0.25s ease;
+}
+
+@media (max-width: 359px) {
+  .button {
+    padding: 12px 8px;
+  }
+
+  .meta {
+    letter-spacing: 0.04em;
+  }
 }
 
 .button::before {
@@ -260,6 +285,10 @@ main {
 
   .button:hover::after {
     opacity: 1;
+  }
+
+  .button:hover .meta {
+    color: #d3dcf0;
   }
 }
 
@@ -328,31 +357,31 @@ main {
 
 @media (prefers-reduced-motion: no-preference) {
   .grid .button {
-    animation: fadeUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation: fadeUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
   .grid .button:nth-child(n + 2) {
-    animation-delay: 0.05s;
+    animation-delay: 0.03s;
   }
 
   .grid .button:nth-child(n + 3) {
-    animation-delay: 0.1s;
+    animation-delay: 0.06s;
   }
 
   .grid .button:nth-child(n + 4) {
-    animation-delay: 0.15s;
+    animation-delay: 0.09s;
   }
 
   .grid .button:nth-child(n + 5) {
-    animation-delay: 0.2s;
+    animation-delay: 0.12s;
   }
 
   .grid .button:nth-child(n + 6) {
-    animation-delay: 0.25s;
+    animation-delay: 0.15s;
   }
 
   .grid .button:nth-child(n + 7) {
-    animation-delay: 0.3s;
+    animation-delay: 0.18s;
   }
 }
 

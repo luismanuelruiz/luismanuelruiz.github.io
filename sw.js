@@ -1,4 +1,4 @@
-const CACHE_NAME = `my-sample-app-cache-v3`;
+const CACHE_NAME = `my-sample-app-cache-v4`;
 const PRECACHE_URLS = ['/', 'style.css', 'manifest.json'];
 
 // Use the install event to pre-cache all initial resources.
