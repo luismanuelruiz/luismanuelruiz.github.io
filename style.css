@@ -87,7 +87,7 @@ body::after {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: clamp(1.4rem, 6.4vw, 1.85rem);
+  font-size: clamp(1.55rem, 6.8vw, 2rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: 0.09em;
@@ -115,9 +115,9 @@ body::after {
   gap: 9px;
   margin-top: 9px;
   font-family: ui-monospace, 'SFMono-Regular', 'Segoe UI Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -149,9 +149,9 @@ main {
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -196,7 +196,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 78px;
+  min-height: 84px;
   padding: 14px 12px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -213,7 +213,7 @@ main {
 }
 
 .label {
-  font-size: clamp(0.82rem, 3.5vw, 1rem);
+  font-size: clamp(0.95rem, 3.9vw, 1.15rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.01em;
@@ -222,11 +222,12 @@ main {
 
 .meta {
   font-family: ui-monospace, 'SFMono-Regular', 'Segoe UI Mono', monospace;
-  font-size: clamp(0.56rem, 2.6vw, 0.64rem);
+  font-size: clamp(0.7rem, 3vw, 0.8rem);
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: #9aa6c4;
   transition: color 0.25s ease;
 }
@@ -237,7 +238,7 @@ main {
   }
 
   .meta {
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 }
 
@@ -310,14 +311,14 @@ main {
   }
 }
 
-@media (min-width: 560px) {
+@media (min-width: 640px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
@@ -329,8 +330,8 @@ main {
   z-index: 1;
   padding: 4px 16px calc(14px + env(safe-area-inset-bottom));
   font-family: ui-monospace, 'SFMono-Regular', 'Segoe UI Mono', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
   text-align: center;
   text-transform: uppercase;
   color: var(--muted);
