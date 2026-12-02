@@ -1,4 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+/* Metric-matched fallback so the swap to Poppins doesn't shift the layout. */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Segoe UI'), local('Arial');
+  size-adjust: 106%;
+  ascent-override: 105%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
 
 :root {
   --bg: #05060a;
@@ -25,7 +34,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
-  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--text);
   background: radial-gradient(120% 80% at 50% -10%, #0b1226 0%, var(--bg) 55%, var(--bg) 100%);
   -webkit-font-smoothing: antialiased;
@@ -168,6 +177,15 @@ main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  list-style: none;
+}
+
+.grid > li {
+  display: flex;
+}
+
+.grid > li > .button {
+  flex: 1;
 }
 
 .button {
@@ -315,7 +333,7 @@ main {
   letter-spacing: 0.22em;
   text-align: center;
   text-transform: uppercase;
-  color: rgba(125, 137, 168, 0.55);
+  color: var(--muted);
 }
 
 @keyframes drift {
@@ -360,27 +378,27 @@ main {
     animation: fadeUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
-  .grid .button:nth-child(n + 2) {
+  .grid > li:nth-child(n + 2) .button {
     animation-delay: 0.03s;
   }
 
-  .grid .button:nth-child(n + 3) {
+  .grid > li:nth-child(n + 3) .button {
     animation-delay: 0.06s;
   }
 
-  .grid .button:nth-child(n + 4) {
+  .grid > li:nth-child(n + 4) .button {
     animation-delay: 0.09s;
   }
 
-  .grid .button:nth-child(n + 5) {
+  .grid > li:nth-child(n + 5) .button {
     animation-delay: 0.12s;
   }
 
-  .grid .button:nth-child(n + 6) {
+  .grid > li:nth-child(n + 6) .button {
     animation-delay: 0.15s;
   }
 
-  .grid .button:nth-child(n + 7) {
+  .grid > li:nth-child(n + 7) .button {
     animation-delay: 0.18s;
   }
 }

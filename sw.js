@@ -1,5 +1,5 @@
-const CACHE_NAME = `my-sample-app-cache-v5`;
-const PRECACHE_URLS = ['/', 'style.css', 'manifest.json'];
+const CACHE_NAME = `my-sample-app-cache-v6`;
+const PRECACHE_URLS = ['/', 'style.css', 'app.js', 'manifest.json'];
 
 // Use the install event to pre-cache all initial resources.
 self.addEventListener('install', event => {

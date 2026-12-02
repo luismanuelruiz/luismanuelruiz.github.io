@@ -1,0 +1,4 @@
+# Modern Web Guidance se instala como skill local del agente, no como parte del sitio.
+# Quita estas dos líneas si prefieres versionar las guías con el proyecto.
+.agents/
+skills-lock.json
