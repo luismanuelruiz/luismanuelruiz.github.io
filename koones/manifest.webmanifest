@@ -1,0 +1,28 @@
+{
+  "name": "KooNES — Emulador de NES",
+  "short_name": "KooNES",
+  "description": "Carga una ROM .nes y juega al instante en tu navegador. Sin instalar nada y sin subir archivos a la red.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100d0b",
+  "theme_color": "#100d0b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

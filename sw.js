@@ -1,4 +1,4 @@
-const CACHE_NAME = `my-sample-app-cache-v6`;
+const CACHE_NAME = `my-sample-app-cache-v7`;
 const PRECACHE_URLS = ['/', 'style.css', 'app.js', 'manifest.json'];
 
 // Use the install event to pre-cache all initial resources.
@@ -26,6 +26,11 @@ self.addEventListener('fetch', event => {
 
   // Only handle same-origin GET requests; let the browser deal with the rest.
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) {
+    return;
+  }
+
+  // KooNES is a separate app with its own service worker: never intercept or cache it.
+  if (new URL(request.url).pathname.startsWith('/koones/')) {
     return;
   }
 
