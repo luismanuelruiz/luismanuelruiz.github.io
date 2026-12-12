@@ -1819,6 +1819,9 @@ input[type="range"] {
 }
 
 .collection-setup {
+  /* Never shrink below its content: the modal body is a flex column, and
+     shrinking here clips the action buttons on short viewports. */
+  flex: none;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
