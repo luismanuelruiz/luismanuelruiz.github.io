@@ -324,7 +324,7 @@
         <legend>Mando</legend>
         <p class="hint" id="gamepad-status" role="status" aria-live="polite">Conecta uno o dos mandos USB o Bluetooth y pulsa un botón.</p>
         <div class="gamepad-map" id="gamepad-map" role="group" aria-label="Asignación de botones del mando"></div>
-        <p class="hint">B1 = botón 1 del mando. Pulsa “Cambiar” y después el botón que quieras asignar. Con dos mandos, el primero es el Jugador 1 y el segundo el Jugador 2; la asignación se aplica a ambos.</p>
+        <p class="hint">B1 = botón 1 del mando. Pulsa “Cambiar” y después el botón que quieras asignar. Con dos mandos, el primero es el Jugador 1 y el segundo el Jugador 2; la asignación se aplica a ambos. Si tu mando sale como Jugador 2, pulsa «Intercambiar jugadores» para ponerlo como Jugador 1.</p>
         <label class="switch-row" for="gamepad-stick">
           <span>
             <strong>Stick izquierdo para mover</strong>
@@ -345,6 +345,9 @@
           </button>
           <button class="button button--ghost button--small" id="gamepad-reset" type="button">
             Restablecer botones
+          </button>
+          <button class="button button--ghost button--small" id="gamepad-swap" type="button" disabled>
+            Intercambiar jugadores
           </button>
         </div>
         <p class="hint" id="gamepad-feedback" role="status" aria-live="polite"></p>

@@ -143,6 +143,7 @@ const els = {
   gamepadVibration: $('#gamepad-vibration'),
   gamepadTest: $('#gamepad-test'),
   gamepadReset: $('#gamepad-reset'),
+  gamepadSwap: $('#gamepad-swap'),
   gamepadFeedback: $('#gamepad-feedback'),
   toast: $('#toast'),
 };
@@ -179,6 +180,7 @@ const state = {
   ),
   gamepadStick: true,
   gamepadVibration: false,
+  gamepadPreferredId: '',
   gamepadCapture: null,
   gamepadPressed: [[], []],
   gamepadSlots: [null, null],
@@ -886,6 +888,7 @@ function applyGamepadPreferences() {
   state.gamepadMapping = cloneDefaultGamepadMapping();
   state.gamepadStick = true;
   state.gamepadVibration = false;
+  state.gamepadPreferredId = '';
 
   try {
     const raw = localStorage.getItem(GAMEPAD_STORAGE);
@@ -904,6 +907,7 @@ function applyGamepadPreferences() {
     }
     if (parsed && typeof parsed.stick === 'boolean') state.gamepadStick = parsed.stick;
     if (parsed && typeof parsed.vibration === 'boolean') state.gamepadVibration = parsed.vibration;
+    if (parsed && typeof parsed.preferred === 'string') state.gamepadPreferredId = parsed.preferred;
   } catch {
     // A corrupt preference falls back to the standard mapping.
   }
@@ -915,6 +919,7 @@ function saveGamepadPreferences() {
       mapping: state.gamepadMapping,
       stick: state.gamepadStick,
       vibration: state.gamepadVibration,
+      preferred: state.gamepadPreferredId,
     }));
   } catch {
     // Preferences are optional.
@@ -959,7 +964,22 @@ function syncGamepadSlots() {
     }
   }
 
-  for (const pad of pads) {
+  // A single connected pad is always Player 1, even if it was left in slot 2.
+  if (pads.length === 1 && state.gamepadSlots[0] === null && state.gamepadSlots[1] === pads[0].index) {
+    state.gamepadSlots = [pads[0].index, null];
+    state.gamepadPressed = [[], []];
+  }
+
+  // A pad the user picked as Player 1 takes the first free slot, whatever
+  // order the browser lists it in.
+  const preferred = state.gamepadPreferredId
+    ? pads.find((pad) => pad.id === state.gamepadPreferredId)
+    : null;
+  const ordered = preferred && pads.length > 1
+    ? [preferred, ...pads.filter((pad) => pad !== preferred)]
+    : pads;
+
+  for (const pad of ordered) {
     if (state.gamepadSlots.includes(pad.index)) continue;
     const free = state.gamepadSlots.indexOf(null);
     if (free < 0) break;
@@ -1108,6 +1128,7 @@ function refreshGamepadUI() {
   const canVibrate = gamepadHasVibration(p1) || gamepadHasVibration(p2);
 
   els.gamepadTest.disabled = !canVibrate;
+  els.gamepadSwap.disabled = connectedGamepads().length < 2;
   els.gamepadStick.checked = state.gamepadStick;
   els.gamepadVibration.checked = state.gamepadVibration;
 
@@ -2405,6 +2426,28 @@ function bindEvents() {
     saveGamepadPreferences();
     renderGamepadMapping();
     setGamepadFeedback('Botones restablecidos a la configuración predeterminada.', 'success');
+  });
+  els.gamepadSwap.addEventListener('click', () => {
+    const [first, second] = state.gamepadSlots;
+    if (first === null || second === null) {
+      setGamepadFeedback('Conecta dos mandos para intercambiar los jugadores.', 'error');
+      return;
+    }
+    // Swap the current players and remember the promoted pad, so the browser
+    // listing it second does not turn it back into Player 2.
+    state.gamepadSlots = [second, first];
+    state.gamepadPressed = [[], []];
+    const promoted = gamepadByIndex(second);
+    state.gamepadPreferredId = promoted ? promoted.id : '';
+    saveGamepadPreferences();
+    state.gamepadStatusKey = '';
+    refreshGamepadUI();
+    setGamepadFeedback(
+      promoted
+        ? `Hecho: ${promoted.id.slice(0, 40)} pasa a ser el Jugador 1.`
+        : 'Jugadores intercambiados.',
+      'success',
+    );
   });
 
   els.settingsDialog.addEventListener('close', () => {

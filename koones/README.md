@@ -143,6 +143,7 @@ En **Ajustes → Mando** puedes:
 - Activar o desactivar el **stick izquierdo** como cruceta adicional.
 - Activar **vibración al pulsar** A, B, Start o Select, y probarla con **Probar vibración**.
 - Restablecer la asignación predeterminada.
+- Si tu mando sale como **Jugador 2** (el navegador lo lista después de otro mando o de una entrada fantasma), pulsa **Intercambiar jugadores** para pasarlo a **Jugador 1**. La elección se recuerda entre sesiones, y un único mando conectado siempre es el Jugador 1.
 
 La configuración se guarda en `localStorage` y se mantiene entre sesiones. La NES original no tenía vibración: KooNES ofrece un pulso corto de confirmación, no una emulación de force feedback basada en el juego.
 

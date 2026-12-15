@@ -19,7 +19,7 @@
  * CACHE_NAME.
  */
 
-const CACHE_NAME = 'koones-shell-v8';
+const CACHE_NAME = 'koones-shell-v9';
 
 const APP_SHELL = [
   './',
